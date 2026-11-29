@@ -13,7 +13,7 @@ migrations/seed.php
 *.sql
 
 # Uploaded files and logs
-uploads/
+# uploads/
 *.log
 error_log
 

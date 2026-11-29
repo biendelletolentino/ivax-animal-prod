@@ -1,0 +1,7 @@
+{
+    "require": {
+        "phpoffice/phpspreadsheet": "^5.8",
+        "tecnickcom/tcpdf": "^6.7",
+        "phpmailer/phpmailer": "^7.1"
+    }
+}

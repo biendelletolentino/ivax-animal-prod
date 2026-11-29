@@ -1,0 +1,24 @@
+# Secrets: never commit these
+.env
+.env.*
+.env.prod
+.env.local
+!.env.example
+
+# One-off scripts that shouldn't be deployed
+tidb_test.php
+migrations/seed.php
+
+# SQL dumps contain real patient data (encrypted, but still don't publish them)
+*.sql
+
+# Uploaded files and logs
+uploads/
+*.log
+error_log
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

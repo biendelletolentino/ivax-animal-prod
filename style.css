@@ -1,0 +1,316 @@
+/* =============================================
+   iVAX Medical Solutions — Shared Stylesheet
+   ============================================= */
+
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap');
+
+/* ---------- Base ---------- */
+body {
+  font-family: 'Nunito', Arial, Helvetica, sans-serif;
+  color: #333;
+}
+
+/* ---------- Theme Colors ---------- */
+.bg-nav            { background-color: #009ce0; }
+.bg-footer         { background-color: #0a254e; }
+.text-brand        { color: #008ecc; }
+.service-title-bg  { background-color: #008ecc; }
+.service-list-bg   { background-color: #9ad2ec; }
+
+/* ---------- Navigation ---------- */
+.navbar-dark .navbar-nav .nav-link {
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+}
+.navbar-dark .navbar-nav .nav-link.active,
+.navbar-dark .navbar-nav .nav-link:hover {
+  color: #fff;
+  font-weight: bold;
+}
+.btn-login {
+  background-color: #e0f2fe;
+  color: #333;
+  border-radius: 20px;
+  font-weight: bold;
+  padding: 8px 25px;
+}
+.btn-login:hover {
+  background-color: #bae6fd;
+}
+
+/* ---------- Hero Logo ---------- */
+.text-logo h1 {
+  font-size: 3.5rem;
+  line-height: 0.9;
+  letter-spacing: -2px;
+  margin: 0;
+  font-weight: bold;
+}
+.text-logo p {
+  font-size: 0.75rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin: 0;
+}
+.logo-title {
+  font-size: 1.4rem;
+  line-height: 1.3;
+  font-weight: bold;
+}
+
+/* Desktop border for logo */
+@media (min-width: 768px) {
+  .logo-title-border {
+    border-left: 3px solid #008ecc;
+  }
+
+  /* add spacing on home body */
+  .my-md-5 {
+    margin-top: 4.5rem !important;
+    margin-bottom: 4.5rem !important;
+  }
+}
+/* Mobile border for logo */
+@media (max-width: 767.98px) {
+  .logo-title-border {
+    border-top: 3px solid #008ecc;
+    padding-top: 15px;
+    margin-top: 15px;
+    text-align: center;
+  }
+  .text-logo { text-align: center !important; }
+}
+
+/* ---------- Gallery ---------- */
+.gallery-img {
+  object-fit: cover;
+  aspect-ratio: 1 / 1;
+  border-radius: 4px;
+}
+
+/* ---------- Service Cards ---------- */
+.service-card {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+.service-list ul {
+  list-style-type: none;
+  padding-left: 10px;
+  margin: 0;
+}
+.service-list ul li {
+  position: relative;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #000;
+}
+.service-list ul li::before {
+  content: "•";
+  position: absolute;
+  left: -15px;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+/* ---------- Branches ---------- */
+.branch-card {
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.branch-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+.branch-icon {
+  font-size: 2rem;
+  color: #008ecc;
+}
+
+/* ---------- Footer ---------- */
+.footer-logo-text { color: #009ce0; }
+
+
+/* Start of Branches Page */
+
+/* Redesigned Branch Cards */
+    .branch-card {
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border: 1px solid rgba(0,0,0,0.05) !important;
+      background-color: #ffffff;
+    }
+
+    .branch-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Highlight for nearest branch feature */
+    .branch-card.nearest {
+      border: 2px solid #008ecc !important;
+      box-shadow: 0 0 15px rgba(0, 142, 204, 0.3);
+      transform: scale(1.02);
+    }
+
+    .branch-title {
+      color: #1a1a1a;
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+
+    .title-icon {
+      color: #008ecc;
+      font-size: 1.3rem;
+    }
+
+    .info-icon {
+      color: #008ecc;
+      width: 20px;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    .info-text {
+      color: #555555;
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+
+    .distance-label {
+      background-color: #e6f4ea;
+      color: #1e7e34;
+      padding: 5px 12px;
+      border-radius: 20px;
+      display: inline-block;
+      font-size: 0.85rem;
+    }
+
+    /* ===== Branch Popup Gallery ===== */
+    .mapboxgl-popup-content {
+      padding: 0 !important;
+      border-radius: 12px !important;
+      overflow: hidden;
+      width: 260px !important;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.18) !important;
+    }
+    .branch-popup-gallery {
+      position: relative;
+      width: 100%;
+      height: 150px;
+      background: #dde3ea;
+      overflow: hidden;
+    }
+    .branch-popup-gallery img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.3s ease;
+    }
+    .gallery-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #aab;
+      font-size: 0.78rem;
+      gap: 6px;
+    }
+    .gallery-placeholder i { font-size: 1.8rem; }
+    .gallery-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.45);
+      color: #fff;
+      border: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      font-size: 0.7rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+      z-index: 10;
+    }
+    .gallery-nav:hover { background: rgba(0,43,94,0.75); }
+    .gallery-nav.prev { left: 7px; }
+    .gallery-nav.next { right: 7px; }
+    .gallery-counter {
+      position: absolute;
+      bottom: 6px;
+      right: 9px;
+      background: rgba(0,0,0,0.45);
+      color: #fff;
+      font-size: 0.65rem;
+      padding: 1px 6px;
+      border-radius: 10px;
+    }
+    .gallery-dots {
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 4px;
+    }
+    .gallery-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.5);
+      transition: background 0.2s;
+      cursor: pointer;
+    }
+    .gallery-dot.active { background: #fff; }
+    .branch-popup-info {
+      padding: 10px 13px 12px;
+    }
+    .branch-popup-info .popup-name {
+      font-weight: 700;
+      color: #002b5e;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+    .branch-popup-info .popup-address {
+      font-size: 0.75rem;
+      color: #555;
+      line-height: 1.4;
+      margin-bottom: 5px;
+    }
+    .branch-popup-info .popup-hours {
+      font-size: 0.72rem;
+      color: #008ecc;
+      font-weight: 600;
+    }
+    .branch-popup-info .popup-closed {
+      font-size: 0.72rem;
+      color: #d97706;
+      font-weight: 600;
+    }
+    .mapboxgl-popup-close-button {
+      color: #fff !important;
+      font-size: 1rem !important;
+      background: rgba(0,0,0,0.35) !important;
+      border-radius: 50% !important;
+      width: 22px !important;
+      height: 22px !important;
+      right: 7px !important;
+      top: 7px !important;
+      line-height: 1 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      z-index: 20;
+    }
+/* End of Branches Page */

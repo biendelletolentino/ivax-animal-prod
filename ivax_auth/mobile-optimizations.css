@@ -1,0 +1,197 @@
+/* ============================================================
+   iVAX Admin — Mobile Optimization Layer
+   Include AFTER admin.css on every admin page, e.g.:
+   <link rel="stylesheet" href="admin.css">
+   <link rel="stylesheet" href="mobile-optimizations.css">
+   ============================================================ */
+
+/* ---------------------------------------------------------------
+   Sidebar → off-canvas drawer below the desktop breakpoint
+   --------------------------------------------------------------- */
+@media (max-width: 991.98px) {
+  /* Only relax the vertical clip (needed so the fixed sidebar/backdrop
+     paint correctly) — horizontal stays clipped. Letting body scroll
+     horizontally is what allows one wide inline row (e.g. the stock
+     badges) to drag the *entire* page sideways, cutting the left edge
+     off every row rather than just wrapping that one row. */
+  body { overflow-y: visible; overflow-x: hidden; }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    z-index: 1050;
+    transform: translateX(-100%);
+    transition: transform .25s ease;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, .28);
+  }
+  .sidebar.show {
+    transform: translateX(0);
+  }
+
+  .sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .45);
+    z-index: 1040;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .2s ease;
+  }
+  .sidebar-backdrop.show {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .main-wrapper { width: 100%; }
+}
+
+@media (min-width: 992px) {
+  .sidebar-toggle-btn,
+  .sidebar-backdrop {
+    display: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------
+   Header
+   --------------------------------------------------------------- */
+.top-header {
+  gap: 8px;
+}
+
+.sidebar-toggle-btn {
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  color: #1E293B;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 8px;
+  line-height: 1;
+}
+.sidebar-toggle-btn:active { background: rgba(0, 0, 0, .06); }
+
+@media (max-width: 991.98px) {
+  .top-header { justify-content: space-between; padding: 0 14px; }
+}
+
+@media (max-width: 575.98px) {
+  .top-header { height: 56px; padding: 0 10px; }
+  .user-info .username {
+    max-width: 92px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: block;
+  }
+  .user-info .role { font-size: .7rem; }
+  .profile-img-wrapper { width: 34px; height: 34px; }
+}
+
+/* ---------------------------------------------------------------
+   Page container spacing
+   --------------------------------------------------------------- */
+@media (max-width: 575.98px) {
+  .container-fluid.px-4 { padding-left: 12px !important; padding-right: 12px !important; }
+  .container-fluid.py-3 { padding-top: 10px !important; padding-bottom: 10px !important; }
+}
+
+/* ---------------------------------------------------------------
+   Summary / stat cards
+   --------------------------------------------------------------- */
+@media (max-width: 575.98px) {
+  .fs-4 { font-size: 1.05rem !important; }
+  .card-body.py-3.px-4 { padding: .65rem .85rem !important; }
+}
+
+/* ---------------------------------------------------------------
+   Toolbars: search box + filter buttons/dropdowns
+   --------------------------------------------------------------- */
+@media (max-width: 767.98px) {
+  .d-flex.gap-2.flex-wrap > .btn,
+  .d-flex.gap-2.flex-wrap > .dropdown {
+    flex: 1 1 auto;
+  }
+  .d-flex.gap-2.flex-wrap > .dropdown > .btn { width: 100%; }
+}
+
+/* ---------------------------------------------------------------
+   Tables — keep table-responsive's horizontal scroll but tighten
+   density so more columns fit before scrolling kicks in
+   --------------------------------------------------------------- */
+@media (max-width: 767.98px) {
+  .custom-staff-table { font-size: .82rem; }
+  .custom-staff-table th,
+  .custom-staff-table td {
+    padding: .55rem .5rem !important;
+    white-space: nowrap;
+  }
+  .table-responsive { -webkit-overflow-scrolling: touch; }
+}
+
+/* ---------------------------------------------------------------
+   Modals — near full-screen on mobile so long forms are usable
+   --------------------------------------------------------------- */
+@media (max-width: 767.98px) {
+  .modal-dialog {
+    margin: .5rem !important;
+    max-width: calc(100% - 1rem) !important;
+  }
+  #newRecordModal .modal-dialog {
+    max-width: calc(100% - 1rem) !important;
+  }
+  .modal-content { border-radius: 14px !important; }
+  .modal-body { max-height: calc(100vh - 170px) !important; }
+  #newRecordModal .modal-body { max-height: calc(100vh - 150px) !important; }
+  .modal-footer { flex-wrap: wrap; }
+  .modal-footer > .btn,
+  .modal-footer > .dropdown { flex: 1 1 auto; }
+}
+
+/* ---------------------------------------------------------------
+   Dropdown menus (branch pickers etc.) — full-width & touch-friendly
+   --------------------------------------------------------------- */
+@media (max-width: 575.98px) {
+  .dropdown-menu { width: 92vw; max-width: 320px; }
+  .dropdown-item { padding: .55rem 1rem; }
+}
+
+/* ---------------------------------------------------------------
+   Buttons & form controls — 40px+ touch targets
+   --------------------------------------------------------------- */
+@media (max-width: 575.98px) {
+  .btn { min-height: 40px; }
+  .form-control, .form-select { min-height: 40px; }
+}
+
+/* ---------------------------------------------------------------
+   Pagination
+   --------------------------------------------------------------- */
+@media (max-width: 575.98px) {
+  .pagination-sm .page-link { padding: .35rem .55rem; font-size: .8rem; }
+}
+
+/* ---------------------------------------------------------------
+   Label + badges alerts (e.g. the "Branch ARV Stock" banner on
+   admin/staff patient-record pages, the "Today" view banner, etc.)
+   These use `.alert.d-flex.justify-content-between` with a label
+   on one side and a row of badges/links on the other. Without a
+   wrap, the badge row overflows and visually overlaps the label
+   on narrow screens instead of dropping to a new line.
+   --------------------------------------------------------------- */
+@media (max-width: 767.98px) {
+  .alert.d-flex.justify-content-between {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 8px;
+  }
+  .alert.d-flex.justify-content-between > .d-flex {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  .alert.d-flex.justify-content-between > .d-flex.gap-3 {
+    gap: .4rem !important;
+  }
+}

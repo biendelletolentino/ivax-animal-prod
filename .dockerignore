@@ -1,0 +1,17 @@
+# Keep secrets and junk out of the Docker image
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+tidb_test.php
+migrations/seed.php
+*.sql
+*.log
+error_log
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+Dockerfile
+.dockerignore

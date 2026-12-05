@@ -76,3 +76,7 @@
 [2026-11-29 09:01:27] ── Run started ──
 [2026-11-29 09:01:27] Checked 3 ongoing patient(s).
 [2026-11-29 09:01:27] Run complete. Emails sent: 0
+[2026-12-05 09:40:18] ── Run started ──
+[2026-12-05 09:40:18] Checked 3 ongoing patient(s).
+[2026-12-05 09:40:24] SENT → Biendelle Tolentino (biendelletolentino@email.com) — Day 3 due 2026-12-02 [OVERDUE]
+[2026-12-05 09:40:24] Run complete. Emails sent: 1
